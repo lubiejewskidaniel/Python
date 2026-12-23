@@ -1,88 +1,59 @@
+# Disneyland Review Analyser
 
-# 🐍 Python Playground by Daniel Lubiejewski
+**Python · Data analysis · Data visualisation · Object-oriented programming**
 
-Welcome to my collection of Python projects, scripts, and experiments. This repository is a growing archive of hands-on learning, problem-solving, and small utilities written while exploring the Python programming language.
+An academic Python application for exploring Disneyland review records through a terminal-based interface. It demonstrates CSV ingestion, filtering, aggregation, chart generation and structured exports using procedural modules alongside object-oriented design.
 
----
+## Capabilities
 
-## 📌 Table of Contents
+| Area | Implementation |
+| --- | --- |
+| Review exploration | Filter by park and reviewer location |
+| Aggregation | Review counts and average ratings by park, year or location |
+| Visualisation | Review distribution, average ratings, reviewer locations and monthly rating patterns |
+| Export | Aggregate statistics in TXT, CSV and JSON formats |
 
-- [About This Repo](#-about-this-repo)
-- [Project Highlights](#-project-highlights)
-- [Technologies Used](#-technologies-used)
-- [How to Run the Code](#-how-to-run-the-code)
-- [Directory Structure](#-directory-structure)
-- [Contributing](#-contributing)
-- [License](#-license)
-- [Contact](#-contact)
+## Architecture
 
----
+The entry point coordinates the text interface, data-processing functions, visualisation routines and aggregate-export classes.
 
-## 🧠 About This Repo
+![Architecture of the Disneyland Review Analyser](architecture.svg)
 
-This is my personal Python sandbox — a mix of:
-- 🎓 Educational exercises
-- 🛠️ Small automation tools
-- 💡 Concept explorations (e.g., algorithms, APIs)
-- 🐞 Debugging & testing examples
+## Source organisation
 
-It's useful for beginners looking for inspiration, or intermediate devs seeking quick utilities.
+| Path | Responsibility |
+| --- | --- |
+| [main.py](main.py) | Application entry point and menu orchestration |
+| [tui.py](tui.py) | Text-based menus |
+| [process.py](process.py) | CSV loading, filtering and calculations |
+| [visual.py](visual.py) | Matplotlib visualisations |
+| [classes/ops.py](classes/ops.py) | Review collection and aggregate statistics |
+| [classes/exporter.py](classes/exporter.py) | TXT, CSV and JSON export methods |
+| `data/disneyland_reviews.csv` | Expected input dataset |
 
----
+## Local development
 
-## 🚀 Project Highlights
-
-Here are a few example scripts and what they do:
-
-| File | Description |
-|------|-------------|
-| `currency_converter.py` | Converts between currencies using online rates |
-| `web_scraper.py` | Scrapes article titles from websites |
-| `pdf_merger.py` | Merges multiple PDF files into one |
-| `guess_game.py` | A simple number guessing game |
-| `file_cleaner.py` | Deletes temp files from a directory |
-
----
-
-## 🧰 Technologies Used
-
-- Python 3.x
-- Standard library modules
-- Third-party libraries (where noted)
-
----
-
-## ⚙️ How to Run the Code
-
-Clone the repo and run scripts individually:
+Use Python 3 and install Matplotlib in an isolated environment.
 
 ```bash
 git clone https://github.com/lubiejewskidaniel/Python.git
 cd Python
-python script_name.py
+python -m venv .venv
 ```
 
-Some scripts may require `pip install` of libraries. Instructions are included in comments or future `requirements.txt`.
+Activate the environment (`.venv\Scripts\activate` on Windows or `source .venv/bin/activate` on macOS/Linux), then run:
 
----
+```bash
+python -m pip install matplotlib
+python main.py
+```
 
-## 🤝 Contributing
+Run from the repository root and ensure the expected CSV is present. Use a graphical environment for interactive charts. The main menu offers data exploration, visualisation, aggregate exports and exit.
 
-Want to suggest improvements or ideas?
+## Engineering reflection
 
-1. Fork this repo
-2. Create a new branch (`feature/something`)
-3. Open a pull request!
+The project demonstrates the transition from basic Python functions to modular data processing and object-oriented aggregation. Further work could improve handling of malformed and missing values, separate calculations from terminal input, introduce dependency pinning and automated tests, and clarify dataset provenance and reuse permissions.
 
----
+This is a historical academic project. Runtime verification and automated test coverage have not been established in this documentation refresh. The aggregate export currently summarises the loaded dataset rather than producing separate aggregates for each park.
 
-## 📄 License
-
-This project is under the MIT License. Feel free to use and modify for educational or personal purposes.
-
----
-
-## 📬 Contact
-
-Created by **Daniel Lubiejewski**  
-🌐 [https://github.com/lubiejewskidaniel](https://github.com/lubiejewskidaniel)
+**Daniel Lubiejewski** · [GitHub](https://github.com/lubiejewskidaniel) · [Portfolio](https://www.daniellubiejewski.com/)
